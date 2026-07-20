@@ -7,37 +7,50 @@ export const teamInfo = [
   {
     id: 'capture',
     label: 'Capture Team',
-    summary: 'Photographs, short-form video, and the visual memory of the event.',
-    details:
-      'Capture team members document rehearsals, backstage moments, speaker highlights, and the event atmosphere so TEDxNIIT has a strong visual story.',
+    summary: '',
+    details: 'Photography and videography coverage for the event.',
   },
   {
-    id: 'tech',
-    label: 'Tech Team',
-    summary: 'Slides, sound, stage cues, live streaming, and smooth show control.',
-    details:
-      'Tech keeps the microphones, projectors, timers, cue stacks, and on-stage transitions working without friction during the event.',
+    id: 'technical',
+    label: 'Technical Team',
+    summary: 'Do techy techy stuff and nerd out about stage, audio, and systems.',
+    details: 'Audio, lights, stage cues, and technical execution during the event.',
   },
   {
     id: 'design',
     label: 'Design Team',
-    summary: 'Posters, branding, stage visuals, and event identity assets.',
-    details:
-      'Design turns the TEDxNIIT theme into visual assets for social media, signage, stage backdrops, and all branded communication.',
+    summary: '',
+    details: 'Branding, graphics, posters, and event visuals.',
   },
   {
-    id: 'operations',
-    label: 'Operations Team',
-    summary: 'Guest handling, volunteer coordination, logistics, and timelines.',
-    details:
-      'Operations is the backbone of the event, making sure every speaker, guest, and volunteer reaches the right place at the right time.',
+    id: 'marketing',
+    label: 'Marketing Team',
+    summary: '',
+    details: 'Outreach, campaigns, and promotions.',
   },
   {
-    id: 'experience',
-    label: 'Experience Team',
-    summary: 'Hospitality, attendee flow, and the first impression for guests.',
-    details:
-      'Experience manages registration, seating guidance, refreshments, and on-ground support so guests feel welcomed and comfortable.',
+    id: 'sponsor',
+    label: 'Sponsor Team',
+    summary: '',
+    details: 'Sponsorship outreach and partner coordination.',
+  },
+  {
+    id: 'production',
+    label: 'Production Team',
+    summary: '',
+    details: 'Production planning and show flow management.',
+  },
+  {
+    id: 'editorial-curation',
+    label: 'Editorial Curation Team',
+    summary: '',
+    details: 'Speaker research, content curation, and scripting support.',
+  },
+  {
+    id: 'creative',
+    label: 'Creative Team',
+    summary: '',
+    details: 'Concepts, storytelling, and campaign creativity.',
   },
 ];
 

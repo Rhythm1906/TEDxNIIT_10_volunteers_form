@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { contactNumbers, teamInfo } from './data/teamInfo';
 
@@ -66,6 +66,7 @@ function Navbar() {
         <Link className={location.pathname === '/about' ? 'nav-link active' : 'nav-link'} to="/about">
           About
         </Link>
+        <span className="nav-divider" aria-hidden="true" />
         <Link className={location.pathname === '/registration' ? 'nav-link active' : 'nav-link'} to="/registration">
           Registration
         </Link>
@@ -122,11 +123,6 @@ function RegistrationSection() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const selectedTeamLabels = useMemo(
-    () => teamInfo.filter((team) => selectedTeams.includes(team.id)).map((team) => team.label),
-    [selectedTeams],
-  );
-
   function updateField(event) {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
@@ -177,93 +173,88 @@ function RegistrationSection() {
   }
 
   return (
-    <section className="content-section registration-section">
-      <div className="section-heading">
-        <span className="eyebrow">Registration</span>
-        <h2>Apply now to be a volunteer for TEDxNIITUniversity 2027</h2>
-        <p>Choose your team(s) with the checkbox cards and use the info icon to see what each team does.</p>
-      </div>
+    <section className="registration-page">
+      <div className="registration-frame">
+        <section className="hero-banner">
+          <h1>
+            Apply now to be a volunteer for
+            <br />
+            <span>TEDx</span>NIITUniversity 2027!
+          </h1>
+        </section>
 
-      <form className="glass-card form-card registration-form" onSubmit={handleSubmit}>
-        <div className="field-grid">
-          <label className="field">
-            <span>Name</span>
-            <input name="fullName" value={form.fullName} onChange={updateField} placeholder="Your full name" required />
-          </label>
+        <form className="registration-form-card" onSubmit={handleSubmit}>
+          <section className="form-panel">
+            <h2>Personal Details</h2>
 
-          <label className="field">
-            <span>Email</span>
-            <input
-              name="email"
-              value={form.email}
-              onChange={updateField}
-              placeholder="name@example.com"
-              type="email"
-              required
-            />
-          </label>
+            <div className="field-grid">
+              <label className="field">
+                <span>Name</span>
+                <input name="fullName" value={form.fullName} onChange={updateField} placeholder="Your IRL name" required />
+              </label>
 
-          <label className="field">
-            <span>Ph no</span>
-            <input name="phone" value={form.phone} onChange={updateField} placeholder="Phone number" type="tel" required />
-          </label>
+              <label className="field">
+                <span>Email</span>
+                <input
+                  name="email"
+                  value={form.email}
+                  onChange={updateField}
+                  placeholder="gamerboy@hotmail.com"
+                  type="email"
+                  required
+                />
+              </label>
 
-          <label className="field">
-            <span>Enrollment no</span>
-            <input
-              name="enrollmentNumber"
-              value={form.enrollmentNumber}
-              onChange={updateField}
-              placeholder="College enrollment number"
-              required
-            />
-          </label>
-        </div>
+              <label className="field">
+                <span>Ph No</span>
+                <input name="phone" value={form.phone} onChange={updateField} placeholder="Recharge hona chahiye" type="tel" required />
+              </label>
 
-        <div className="team-block">
-          <div className="section-heading compact">
-            <span className="eyebrow">Teams</span>
-            <h3>Which teams do you want to join?</h3>
-          </div>
+              <label className="field">
+                <span>Enrollment no</span>
+                <input
+                  name="enrollmentNumber"
+                  value={form.enrollmentNumber}
+                  onChange={updateField}
+                  placeholder="no, its not case sensitive"
+                  required
+                />
+              </label>
+            </div>
+          </section>
 
-          <div className="team-list">
-            {teamInfo.map((team) => {
-              const isChecked = selectedTeams.includes(team.id);
+          <section className="team-panel">
+            <h2>Which teams do you want to join?</h2>
 
-              return (
-                <div key={team.id} className={`team-option ${isChecked ? 'selected' : ''}`}>
-                  <label className="team-choice">
+            <div className="team-list">
+              {teamInfo.map((team) => {
+                const isChecked = selectedTeams.includes(team.id);
+
+                return (
+                  <label key={team.id} className={`team-row ${isChecked ? 'selected' : ''}`}>
                     <input type="checkbox" checked={isChecked} onChange={() => toggleTeam(team.id)} />
-                    <div>
+                    <div className="team-copy">
                       <strong>{team.label}</strong>
-                      <p>{team.summary}</p>
+                      {team.summary ? <p>{team.summary}</p> : null}
                     </div>
                   </label>
+                );
+              })}
+            </div>
+          </section>
 
-                  <button className="info-icon" type="button" aria-label={`More information about ${team.label}`}>
-                    i
-                    <span className="team-tooltip">{team.details}</span>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+          {error ? <p className="form-alert error">{error}</p> : null}
+          {message ? <p className="form-alert success">{message}</p> : null}
 
-        <div className="selection-summary">
-          <strong>Selected teams:</strong>
-          <span>{selectedTeamLabels.length ? selectedTeamLabels.join(', ') : 'None yet'}</span>
-        </div>
+          <button className="submit-button" disabled={submitting} type="submit">
+            {submitting ? 'Submitting...' : 'Submit Volunteer Application'}
+          </button>
 
-        {error ? <p className="form-alert error">{error}</p> : null}
-        {message ? <p className="form-alert success">{message}</p> : null}
-
-        <button className="submit-button" disabled={submitting} type="submit">
-          {submitting ? 'Submitting...' : 'Submit volunteer application'}
-        </button>
-
-        <p className="registration-help">Contact here for queries or help: {contactNumbers.primary}</p>
-      </form>
+          <p className="registration-help">
+            Contact us at {contactNumbers.primary} for support (only if it&apos;s genuine, otherwise just google it)
+          </p>
+        </form>
+      </div>
     </section>
   );
 }
